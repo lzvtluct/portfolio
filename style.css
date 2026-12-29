@@ -1,0 +1,528 @@
+:root {
+  --container: 1240px;
+  --pad: clamp(20px, 4vw, 48px);
+  --pink-light: #F2DEE7;
+  --pink-mid: #C1A0AC;
+  --plum-mid: #806C79;
+  --plum-dark: #554755;
+  --ink: #1B131B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ink);
+  background: var(--pink-light);
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F2DEE7 0%, #D9BCC9 28%, #A98D9B 58%, #6B5966 82%, #554755 100%);
+  position: relative;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+/* ================= ПЕРВЫЙ ЭКРАН ================= */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  overflow: hidden;
+  padding-bottom: 40px;
+}
+
+/* Гигантское фоновое слово в 2 строки */
+.hero-bg-word {
+  position: absolute;
+  left: 47%;
+  top: 40%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(76px, 13.5vw, 270px);
+  line-height: 0.82;
+  letter-spacing: 7 em;
+  color: rgba(42, 32, 44, 0.07);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Сетка-подложка */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(128, 108, 121, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 108, 121, 0.1) 1px, transparent 1px);
+  background-size: clamp(70px, 9vw, 140px) clamp(70px, 9vw, 140px);
+  pointer-events: none;
+}
+
+/* MADLIZ — тяжёлый, чёрный, уходит за верх и края */
+.madliz-banner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(160px, 25vw, 390px);
+  overflow: hidden;
+}
+
+.madliz-word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 108vw;
+  margin-left: -4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 29vw;
+  line-height: 0.72;
+  letter-spacing: -0.07em;
+  color: #16131F;
+  filter: blur(clamp(2.5px, 0.38vw, 6px));
+  text-shadow: 0 12px 38px rgba(22, 19, 31, 0.45);
+  user-select: none;
+  pointer-events: none;
+  transform: translateY(-0.2em) scaleY(1.1);
+}
+
+.madliz-word span {
+  display: inline-block;
+}
+
+/* Цитата */
+.quote-block {
+  position: relative;
+  z-index: 3;
+  margin: 10px var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(22px, 2.8vw, 42px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.hero-quote-author {
+  padding-left: 4px;
+  margin-top: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: clamp(9px, 0.75vw, 12px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.65;
+}
+
+/* QR + ФОТО справа */
+.hero-media {
+  position: absolute;
+  right: var(--pad);
+  bottom: 40px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.5;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.hero-qr {
+  display: block;
+  width: clamp(120px, 13vw, 165px);
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(42, 32, 44, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  flex-shrink: 0;
+}
+
+.hero-qr:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 38px rgba(42, 32, 44, 0.28);
+}
+
+.hero-qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-photo {
+  width: clamp(220px, 26vw, 310px);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(42, 32, 44, 0.24);
+  flex-shrink: 0;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ================= БЕГУЩАЯ СТРОКА ================= */
+.marquee {
+  width: 100%;
+  background: #231b25;
+  color: var(--pink-light);
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid rgba(242, 222, 231, 0.18);
+  border-bottom: 1px solid rgba(242, 222, 231, 0.18);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: clamp(11px, 1.1vw, 14px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ================= БИО ================= */
+.bio-section {
+  padding: 40px 0;
+}
+
+.bio-pill {
+  width: 100%;
+  background: rgba(242, 222, 231, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: clamp(22px, 2.5vw, 34px);
+  padding: clamp(22px, 2.8vw, 38px) clamp(24px, 3.6vw, 52px);
+  box-shadow: 0 12px 32px rgba(42, 32, 44, 0.1);
+}
+
+.bio-pill p {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(18px, 1.9vw, 26px);
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+/* ================= РАБОТЫ ================= */
+.works-section {
+  padding-bottom: 64px;
+}
+
+.works-heading {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+
+.works-title-img {
+  width: min(90vw, 980px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 28px rgba(27, 19, 27, 0.22));
+  user-select: none;
+  pointer-events: none;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(18px, 2.4vw, 32px);
+}
+
+.work-card {
+  position: relative;
+  min-height: clamp(210px, 22vw, 310px);
+  border-radius: clamp(24px, 2.6vw, 34px);
+  background: rgba(74, 63, 75, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 222, 231, 0.3);
+  padding: clamp(22px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--pink-light);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  background: rgba(50, 40, 53, 0.82);
+  border-color: rgba(242, 222, 231, 0.55);
+  box-shadow: 0 18px 44px rgba(22, 19, 31, 0.4);
+}
+
+.work-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  opacity: 0.75;
+}
+
+.work-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.work-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(24px, 2.7vw, 36px);
+  line-height: 1.05;
+  color: var(--pink-light);
+}
+
+.work-info p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(12px, 1.15vw, 14px);
+  line-height: 1.45;
+  color: rgba(242, 222, 231, 0.88);
+}
+
+.work-link {
+  margin-top: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(12px, 1.15vw, 14px);
+  font-weight: 600;
+  color: var(--pink-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.free-slot {
+  border: 1.5px dashed rgba(242, 222, 231, 0.55);
+}
+
+/* ================= ПОДВАЛ ================= */
+.footer {
+  background: #231b25;
+  border-top: 1px solid rgba(242, 222, 231, 0.14);
+  padding: clamp(44px, 5vw, 72px) 0 clamp(50px, 5.5vw, 84px);
+  color: var(--pink-light);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.footer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 1.05;
+  color: var(--pink-light);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(13px, 1.15vw, 15px);
+}
+
+.footer-links a {
+  color: var(--pink-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(242, 222, 231, 0.4);
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.footer-links a:hover {
+  opacity: 0.75;
+}
+
+.nicks {
+  display: flex;
+  gap: 22px;
+  font-size: clamp(11px, 0.95vw, 13px);
+  opacity: 0.7;
+  letter-spacing: 0.1em;
+}
+
+.spin-badge {
+  width: min(210px, 48vw);
+  height: min(210px, 48vw);
+  margin-top: 8px;
+  animation: spin 24s linear infinite;
+}
+
+.spin-badge:hover {
+  animation-play-state: paused;
+}
+
+.spin-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spin-svg text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  fill: var(--pink-light);
+  text-transform: uppercase;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================= МОБИЛКА ================= */
+@media (max-width: 800px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .hero-bg-word {
+    font-size: clamp(48px, 17vw, 84px);
+    top: 30%;
+  }
+
+  .madliz-banner {
+    height: clamp(80px, 22vw, 150px);
+  }
+
+  .madliz-word {
+    width: 100vw;
+    margin-left: 0;
+    font-size: 23vw;
+    filter: blur(3px);
+    transform: translateY(-0.18em);
+    letter-spacing: -0.04em;
+  }
+
+  .quote-block {
+    margin-top: 10px;
+    margin-bottom: 18px;
+  }
+
+  .hero-media {
+    position: static;
+    width: 100%;
+    margin: 0;
+    padding: 0 var(--pad) 8px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .vertical-label {
+    display: none;
+  }
+
+  .hero-qr {
+    width: clamp(95px, 28vw, 125px);
+    border-radius: 20px;
+  }
+
+  .hero-photo {
+    width: clamp(160px, 48vw, 220px);
+    border-radius: 24px;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-card {
+    min-height: 165px;
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .works-title-img {
+    width: 100%;
+    filter: drop-shadow(0 6px 16px rgba(27, 19, 27, 0.18));
+  }
+
+  .bio-pill {
+    padding: 20px 22px;
+    border-radius: 22px;
+  }
+
+  .bio-pill p {
+    font-size: 17px;
+  }
+
+  .footer-title {
+    font-size: 32px;
+  }
+}
